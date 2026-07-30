@@ -53,14 +53,15 @@ class RPCHandler(logging.Handler):
             return
 
         # filter exceptions that flamingo server handles itself
-        if (
-            record.exc_info
-            and isinstance(record.exc_info[1], OSError)
-            and record.exc_info[1].errno in (13, 98)
-            or isinstance(record.exc_info[1], RuntimeError)
-            and record.exc_info[1].args[0] == "Event loop is closed"
-        ):
-            return
+        if record.exc_info:
+            exception = record.exc_info[1]
+
+            # OSErrors
+            if isinstance(exception, OSError) and exception.errno in (13, 98):
+                return
+
+            if isinstance(exception, RuntimeError) and exception.args[:1] == ("Event loop is closed",):
+                return
 
         # add record to ring buffer
         time_stamp = datetime.fromtimestamp(record.created)
