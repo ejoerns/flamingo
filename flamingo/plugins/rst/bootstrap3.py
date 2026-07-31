@@ -4,6 +4,7 @@ from docutils.nodes import raw
 from docutils.parsers.rst import directives
 
 from flamingo.plugins.rst import NestedDirective, register_directive
+from flamingo.plugins.rst.utils import parse_bool
 
 
 def _gen_directives(context):
@@ -87,14 +88,7 @@ def _gen_directives(context):
             )
 
             if "privacy-enhanced-mode" in self.options:
-                _privacy_enhanced_mode = self.options.get("privacy_enhanced_mode").strip().lower()
-
-                privacy_enhanced_mode = {
-                    "true": True,
-                    "1": True,
-                    "false": False,
-                    "0": False,
-                }[_privacy_enhanced_mode]
+                privacy_enhanced_mode = parse_bool(self.options["privacy-enhanced-mode"])
 
             url = "https://www.youtube{}.com/embed/{}".format(
                 "-nocookie" if privacy_enhanced_mode else "",
