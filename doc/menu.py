@@ -36,6 +36,12 @@ MENU = [
         ],
     ],
     [
+        "Themes",
+        [
+            ["Bootstrap", "themes/bootstrap.rst"],
+        ],
+    ],
+    [
         "Cookbook",
         [
             ["How to write a plugin", "cookbook/how_to_write_a_plugin.rst"],
